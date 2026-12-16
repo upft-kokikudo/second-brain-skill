@@ -3,6 +3,9 @@ __pycache__/
 *.py[codz]
 *$py.class
 
+# スキル出力確認用ディレクトリ
+/Test/
+
 # C extensions
 *.so
 
