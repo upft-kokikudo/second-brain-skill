@@ -87,7 +87,7 @@ pip install -r ~/.claude/skills/wiki/scripts/requirements.txt
 /wiki init
 ```
 
-画面の案内に従い、保存先、名前、Wikiページの内容言語（`zh` / `en`）を選択します。ここで選ぶ言語は、生成されるWikiコンテンツの言語です。このREADMEの翻訳言語を切り替えるものではありません。
+画面の案内に従い、保存先と名前を選択します。Wikiページの内容言語は引数で指定でき（`ja` / `zh` / `en`）、指定しなければ `ja`（日本語）になります。例：`/wiki init en`。この言語は生成されるWikiコンテンツの言語で、このREADMEの翻訳言語を切り替えるものではありません。
 
 ### 3. 最初の資料を取り込む
 
@@ -120,7 +120,7 @@ RAG方式とWiki方式の長所・短所を比較して
 | コマンド | 機能 |
 | --- | --- |
 | `/wiki help` | 利用できるコマンドと使い方を表示 |
-| `/wiki init` | 知識ベースを作成・登録 |
+| `/wiki init [ja\|zh\|en]` | 知識ベースを作成・登録（既定は ja） |
 | `/wiki ingest` | 新しい資料を取り込む（Markdown、PDF、画像） |
 | `/wiki query <question>` | 知識ベースに基づいて回答 |
 | `/wiki lint` | 知識ベースの健全性と整合性を確認 |

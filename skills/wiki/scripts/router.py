@@ -10,6 +10,8 @@ Second Brain 确定性路由脚本。
     python router.py lint
     python router.py wipe all
     python router.py init
+    python router.py init en
+    python router.py init --lang zh
     python router.py help
 
 输出 JSON:
@@ -30,6 +32,9 @@ Second Brain 确定性路由脚本。
     }
 
 多知识库时输出 status=select，附带候选列表让 LLM 询问用户。
+
+init 时额外输出 "init": {"lang": "ja", "lang_specified": false}。
+未指定语言时默认 ja（日本語）。
 """
 
 import json
@@ -48,6 +53,10 @@ NO_KB_REQUIRED = {"init", "help"}
 # 需要读 SCHEMA.md 的子命令（会创建/修改 wiki 页面）
 NEEDS_SCHEMA = {"ingest", "query", "lint", "wipe"}
 
+# 支持的 wiki 内容语言。未指定时使用 DEFAULT_LANG
+SUPPORTED_LANGS = {"ja", "zh", "en"}
+DEFAULT_LANG = "ja"
+
 
 def load_registries() -> dict:
     if not REGISTRIES_FILE.exists():
@@ -64,8 +73,39 @@ def make_kb_info(kb_id: str, kb_data: dict) -> dict:
         "root": root,
         "wiki": f"{root}/wiki",
         "raw": f"{root}/raw",
-        "lang": kb_data.get("language", "zh"),
+        "lang": kb_data.get("language", DEFAULT_LANG),
     }
+
+
+def parse_init_lang(tokens: list[str]) -> tuple[str | None, str | None]:
+    """从 init 参数中解析语言。
+
+    支持 `ja` / `--lang ja` / `--lang=ja` / `lang=ja`。
+    返回 (lang, error)：未指定时 lang 为 None；值不合法时返回 error。
+    """
+    value = None
+    i = 0
+    while i < len(tokens):
+        tok = tokens[i]
+        low = tok.lower()
+        if low == "--lang":
+            if i + 1 >= len(tokens):
+                return None, "--lang 缺少语言值"
+            value = tokens[i + 1]
+            i += 2
+            continue
+        if low.startswith("--lang=") or low.startswith("lang="):
+            value = tok.split("=", 1)[1]
+        elif low in SUPPORTED_LANGS:
+            value = tok
+        i += 1
+
+    if value is None:
+        return None, None
+    value = value.lower()
+    if value not in SUPPORTED_LANGS:
+        return None, f"不支持的语言: {value}"
+    return value, None
 
 
 def route(args: list[str]) -> dict:
@@ -101,6 +141,20 @@ def route(args: list[str]) -> dict:
         "kb": None,
         "skill_dir": str(SKILL_DIR),
     }
+
+    if subcommand == "init":
+        lang, error = parse_init_lang(args[1:])
+        if error:
+            return {
+                "status": "error",
+                "message": error,
+                "supported_langs": sorted(SUPPORTED_LANGS),
+                "skill_dir": str(SKILL_DIR),
+            }
+        result["init"] = {
+            "lang": lang or DEFAULT_LANG,
+            "lang_specified": lang is not None,
+        }
 
     # help 和 init 不需要选库
     if subcommand in NO_KB_REQUIRED:

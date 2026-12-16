@@ -140,11 +140,17 @@ Run the following command to create your first knowledge base:
 /wiki init
 ```
 
-Claude Code will ask three questions in sequence:
+Claude Code will ask two questions in sequence:
 
 1. **Knowledge base path** — `raw/` and `wiki/` subdirectories will be created here
 2. **Knowledge base name** — Display name used when switching between multiple KBs
-3. **Wiki language** — `zh` (Chinese) or `en` (English)
+
+The **wiki language** is not asked; pass it as an argument: `ja` (Japanese), `zh` (Chinese), or `en` (English). It defaults to `ja` when omitted.
+
+```
+/wiki init        # ja
+/wiki init en     # English (or --lang en)
+```
 
 After initialization, you'll have the following directory structure:
 

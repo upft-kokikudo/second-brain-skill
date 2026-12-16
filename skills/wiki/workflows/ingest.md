@@ -119,7 +119,7 @@ aliases: [中文别名]
 type: source
 created: YYYY-MM-DD
 updated: YYYY-MM-DD
-tags: [相关标签]
+tags: [相关标签]           # 语言规则见 SCHEMA.md
 raw_file: raw/原始文件名
 ---
 
@@ -235,8 +235,8 @@ sources: [引用的素材文件名]
 
 ## 注意事项
 
-- **语言**: 使用 `KB_LANG` 设置（zh 或 en），所有新创建的 wiki 页面按该语言撰写。专有名词保留原文。无论素材本身是什么语言，wiki 页面统一用目标语言。
-- **aliases**: 每个页面的 frontmatter 都要填写 `aliases` 字段。language=zh 时填中文别名，language=en 时填英文别名。这是 Obsidian Front Matter Title 插件显示标题的依据。
+- **语言**: 使用 `KB_LANG` 设置（ja、zh 或 en），所有新创建的 wiki 页面按该语言撰写。专有名词保留原文。无论素材本身是什么语言，wiki 页面统一用目标语言。
+- **aliases**: 每个页面的 frontmatter 都要填写 `aliases` 字段。language=ja 时填日文别名，language=zh 时填中文别名，language=en 时填英文别名。这是 Obsidian Front Matter Title 插件显示标题的依据。
 - 原始素材（`raw/` 下的文件）只读不改
 - 如果素材包含图片引用，记录图片路径以便后续单独查看
 - 保持摘要客观中立，区分事实与观点

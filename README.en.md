@@ -90,7 +90,7 @@ pip install -r ~/.claude/skills/wiki/scripts/requirements.txt
 /wiki init
 ```
 
-Follow the prompts to choose a path, name, and content language for your knowledge base. The initialization workflow currently defines `zh` (Chinese) and `en` (English) for generated wiki content; translated READMEs do not add support for other content languages.
+Follow the prompts to choose a path and name for your knowledge base. The wiki content language is set by argument: `ja` (Japanese, the default when omitted), `zh` (Chinese), or `en` (English), e.g. `/wiki init en`. Translated READMEs do not add support for other content languages.
 
 ### 3. Ingest Your First Material
 
@@ -128,7 +128,7 @@ The LLM uses your accumulated knowledge base to answer questions and connect rel
 | Command | Function |
 |---------|----------|
 | `/wiki help` | Show available commands and usage instructions |
-| `/wiki init` | Create and register a new knowledge base |
+| `/wiki init [ja\|zh\|en]` | Create and register a new knowledge base (default: ja) |
 | `/wiki ingest` | Ingest new materials (Markdown, PDF, images) |
 | `/wiki query <question>` | Answer questions based on the knowledge base |
 | `/wiki lint` | Check knowledge base health and consistency |

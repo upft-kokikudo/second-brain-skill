@@ -92,25 +92,7 @@
    ```
    同名冲突时给旧文件加时间戳后缀再移动。
 
-3. **重置 index.md** 为空索引模板：
-   ```markdown
-   # Wiki Index
-
-   > 此文件由 LLM 自动维护，是 wiki 的内容目录。按类别组织所有页面，每页一行摘要。
-   > LLM 在回答查询时优先阅读此文件以定位相关页面。
-
-   ## Overview
-
-   - [Overview](overview.md) — Wiki 总览与当前知识图谱摘要
-
-   ## Sources
-
-   ## Entities
-
-   ## Concepts
-
-   ## Analyses
-   ```
+3. **重置 index.md** 为空索引模板：按 `workflows/init.md` 第 5 步的 `index.md` 模板，使用 `KB_LANG` 的文本重新生成（保留 Overview 和 conventions 两行，`## Sources` 等分类标题不翻译）。
 
 4. **重置 overview.md**：保留 frontmatter，统计清零，清空图谱摘要和近期活动。
 

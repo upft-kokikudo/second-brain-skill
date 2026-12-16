@@ -82,7 +82,7 @@ user-invocable: true
 Second Brain — LLM 驱动的知识库管理工具
 
 命令:
-  /wiki init                  创建并注册一个新的知识库
+  /wiki init [ja|zh|en]       创建并注册一个新的知识库（未指定语言时为 ja）
   /wiki ingest [文件名]       收录 raw/ 中的新素材（不指定则收录全部）
   /wiki query <问题>          基于知识库回答问题
   /wiki lint                  知识库健康检查
