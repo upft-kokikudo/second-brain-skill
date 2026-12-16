@@ -89,7 +89,7 @@ pip install -r ~/.claude/skills/wiki/scripts/requirements.txt
 /wiki init
 ```
 
-按提示选择知识库路径、名称和内容语言，即可创建知识库。当前初始化工作流定义的 Wiki 内容语言为 `zh`（中文）和 `en`（英文）；README 的翻译版本不代表新增知识库生成语言支持。
+按提示选择知识库路径和名称，即可创建知识库。Wiki 内容语言可用参数指定：`ja`（日语，未指定时的默认值）、`zh`（中文）、`en`（英文），如 `/wiki init zh`。README 的翻译版本不代表新增知识库生成语言支持。
 
 ### 3. 收录第一份素材
 
@@ -127,7 +127,7 @@ LLM 会基于已积累的知识库回答问题，并关联相关信息。
 | 命令 | 功能 |
 |------|------|
 | `/wiki help` | 查看命令列表和使用说明 |
-| `/wiki init` | 创建并注册新知识库 |
+| `/wiki init [ja\|zh\|en]` | 创建并注册新知识库（默认 ja） |
 | `/wiki ingest` | 收录新素材（支持 Markdown、PDF、图片） |
 | `/wiki query <问题>` | 基于知识库回答问题 |
 | `/wiki lint` | 检查知识库健康状态和一致性 |

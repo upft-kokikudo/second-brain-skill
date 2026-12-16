@@ -72,7 +72,7 @@ pip install -r ~/.claude/skills/wiki/scripts/requirements.txt
 /wiki init
 ```
 
-Suivez les instructions pour choisir le chemin, le nom et la langue du contenu que la wiki générera. L’initialisation propose actuellement `zh` (chinois) ou `en` (anglais) ; les traductions du README n’ajoutent pas de prise en charge d’autres langues pour le contenu généré.
+Suivez les instructions pour choisir le chemin et le nom. La langue du contenu de la wiki se passe en argument : `ja` (japonais, valeur par défaut si omise), `zh` (chinois) ou `en` (anglais), par ex. `/wiki init en`. Les traductions du README n’ajoutent pas de prise en charge d’autres langues pour le contenu généré.
 
 ### 3. Importer un premier document
 

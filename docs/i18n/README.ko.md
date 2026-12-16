@@ -87,7 +87,7 @@ pip install -r ~/.claude/skills/wiki/scripts/requirements.txt
 /wiki init
 ```
 
-안내에 따라 경로, 이름, Wiki 페이지의 콘텐츠 언어(`zh` / `en`)를 선택합니다. 여기서 선택하는 언어는 생성되는 Wiki 콘텐츠의 언어이며, 이 README의 번역 언어 지원을 뜻하지 않습니다.
+안내에 따라 경로와 이름을 선택합니다. Wiki 페이지의 콘텐츠 언어는 인수로 지정하며(`ja` / `zh` / `en`), 지정하지 않으면 `ja`(일본어)가 됩니다. 예: `/wiki init en`. 이 언어는 생성되는 Wiki 콘텐츠의 언어이며, 이 README의 번역 언어 지원을 뜻하지 않습니다.
 
 ### 3. 첫 자료 수집
 

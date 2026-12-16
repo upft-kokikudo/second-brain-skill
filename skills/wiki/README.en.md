@@ -21,7 +21,7 @@ An LLM-built and maintained personal knowledge base. The LLM handles all the hea
 /wiki init
 ```
 
-Follow the prompts to enter a path, name, and language. Multiple knowledge bases are supported — when multiple exist, the system will ask which one to use.
+Follow the prompts to enter a path and name. Set the language by argument (`ja` / `zh` / `en`, default `ja`), e.g. `/wiki init en`. Multiple knowledge bases are supported — when multiple exist, the system will ask which one to use.
 
 ### 3. Available Commands
 

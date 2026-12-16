@@ -137,11 +137,17 @@ pip install -r ~/.claude/skills/wiki/scripts/requirements.txt
 /wiki init
 ```
 
-Claude Code 会依次询问三个问题：
+Claude Code 会依次询问两个问题：
 
 1. **知识库路径** — 将在此路径下创建 `raw/` 和 `wiki/` 子目录
 2. **知识库名称** — 用于多知识库切换时的显示名称
-3. **Wiki 语言** — `zh`（中文）或 `en`（English）
+
+**Wiki 语言**不会询问，通过参数指定：`ja`（日语）、`zh`（中文）、`en`（English）。未指定时为 `ja`。
+
+```
+/wiki init        # ja
+/wiki init zh     # 中文（也可写成 --lang zh）
+```
 
 
 初始化完成后，你会得到如下目录结构：
